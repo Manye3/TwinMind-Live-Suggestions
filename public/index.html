@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TwinMind Live Suggestions</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>TwinMind Live Suggestions</h1>
+            <p id="sessionStatus">Ready</p>
+          </div>
+        </div>
+        <div class="toolbar" aria-label="Session actions">
+          <button class="icon-button primary" id="micButton" type="button" title="Start mic" aria-label="Start mic">
+            <span data-icon="mic"></span>
+          </button>
+          <button class="icon-button" id="refreshButton" type="button" title="Refresh" aria-label="Refresh suggestions">
+            <span data-icon="refresh"></span>
+          </button>
+          <button class="icon-button" id="exportButton" type="button" title="Export" aria-label="Export session">
+            <span data-icon="download"></span>
+          </button>
+          <button class="icon-button" id="settingsButton" type="button" title="Settings" aria-label="Settings">
+            <span data-icon="settings"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel transcript-panel" aria-labelledby="transcriptTitle">
+          <div class="panel-head">
+            <div>
+              <h2 id="transcriptTitle">Transcript</h2>
+              <p id="transcriptMeta">0 chunks</p>
+            </div>
+            <span class="status-pill" id="recordingPill">Idle</span>
+          </div>
+          <div class="transcript-list" id="transcriptList" aria-live="polite"></div>
+        </section>
+
+        <section class="panel suggestions-panel" aria-labelledby="suggestionsTitle">
+          <div class="panel-head">
+            <div>
+              <h2 id="suggestionsTitle">Live Suggestions</h2>
+              <p id="suggestionsMeta">No batches yet</p>
+            </div>
+            <span class="latency" id="latencyLabel"></span>
+          </div>
+          <div class="suggestion-batches" id="suggestionBatches" aria-live="polite"></div>
+        </section>
+
+        <section class="panel chat-panel" aria-labelledby="chatTitle">
+          <div class="panel-head">
+            <div>
+              <h2 id="chatTitle">Chat</h2>
+              <p id="chatMeta">One session thread</p>
+            </div>
+          </div>
+          <div class="chat-log" id="chatLog" aria-live="polite"></div>
+          <form class="chat-form" id="chatForm">
+            <textarea id="chatInput" rows="2" placeholder="Ask about the meeting..." aria-label="Chat message"></textarea>
+            <button class="icon-button send-button" type="submit" title="Send" aria-label="Send message">
+              <span data-icon="send"></span>
+            </button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="settings-dialog" id="settingsDialog">
+      <form method="dialog" class="settings-card" id="settingsForm">
+        <div class="settings-head">
+          <div>
+            <h2>Settings</h2>
+            <p>Groq key, prompts, cadence, and context windows</p>
+          </div>
+          <button class="icon-button" value="cancel" type="submit" title="Close" aria-label="Close settings">
+            <span data-icon="x"></span>
+          </button>
+        </div>
+
+        <div class="settings-grid">
+          <label>
+            <span>Groq API key</span>
+            <input id="apiKeyInput" name="apiKey" type="password" autocomplete="off" placeholder="gsk_..." />
+          </label>
+          <label>
+            <span>Refresh seconds</span>
+            <input id="intervalInput" name="intervalSeconds" type="number" min="10" max="90" step="5" />
+          </label>
+          <label>
+            <span>Live context chars</span>
+            <input id="liveContextInput" name="liveContextChars" type="number" min="1500" max="30000" step="500" />
+          </label>
+          <label>
+            <span>Answer context chars</span>
+            <input id="answerContextInput" name="answerContextChars" type="number" min="3000" max="80000" step="1000" />
+          </label>
+          <label>
+            <span>Language</span>
+            <input id="languageInput" name="language" type="text" maxlength="8" placeholder="en" />
+          </label>
+          <label>
+            <span>Transcription prompt</span>
+            <input id="transcriptionPromptInput" name="transcriptionPrompt" type="text" />
+          </label>
+        </div>
+
+        <label class="wide-field">
+          <span>Live suggestion prompt</span>
+          <textarea id="livePromptInput" name="livePrompt" rows="7"></textarea>
+        </label>
+        <label class="wide-field">
+          <span>Detailed answer prompt</span>
+          <textarea id="detailedPromptInput" name="detailedPrompt" rows="6"></textarea>
+        </label>
+        <label class="wide-field">
+          <span>Direct chat prompt</span>
+          <textarea id="chatPromptInput" name="chatPrompt" rows="6"></textarea>
+        </label>
+
+        <div class="settings-actions">
+          <button class="text-button" id="resetSettingsButton" type="button">Reset defaults</button>
+          <button class="text-button primary-text" value="default" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
